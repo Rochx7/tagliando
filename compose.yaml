@@ -1,4 +1,4 @@
-name: fleetpulse
+name: tagliando
 
 services:
   db:

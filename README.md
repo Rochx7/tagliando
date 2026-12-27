@@ -1,6 +1,6 @@
-# FleetPulse
+# Tagliando
 
-Gestão de manutenção de frota de caminhões. Projeto de estudo e portfólio: React + Vite, FastAPI e PostgreSQL.
+Gestão de manutenção de frota de caminhões. *Tagliando* é como se chama, em italiano, a revisão periódica do veículo. Projeto de estudo e portfólio: React + Vite, FastAPI e PostgreSQL.
 
 ## Como rodar
 

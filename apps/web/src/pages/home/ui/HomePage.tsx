@@ -22,7 +22,7 @@ export function HomePage() {
 
   return (
     <main>
-      <h1>FleetPulse</h1>
+      <h1>Tagliando</h1>
       <p role="status">{message}</p>
     </main>
   )

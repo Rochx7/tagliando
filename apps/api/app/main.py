@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="FleetPulse API")
+app = FastAPI(title="Tagliando API")
 
 
 @app.get("/health")

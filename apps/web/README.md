@@ -1,4 +1,4 @@
-# FleetPulse Web
+# Tagliando Web
 
 React + Vite + TypeScript, organizado em Feature-Sliced Design (`app → pages → widgets → features → entities → shared`).
 
