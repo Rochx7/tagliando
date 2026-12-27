@@ -25,5 +25,17 @@ services:
       db:
         condition: service_healthy
 
+  web:
+    build: ./apps/web
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    volumes:
+      # Recarrega ao editar o código, sem reconstruir a imagem.
+      - ./apps/web/src:/app/src
+    depends_on:
+      - api
+
 volumes:
   db-data:
