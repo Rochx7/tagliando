@@ -37,7 +37,7 @@ flowchart LR
 | **Monorepo e monólito modular** | Transações simples e um só pipeline; microsserviços resolveriam um problema que não existe aqui | Fronteiras entre módulos dependem de disciplina |
 | **React + Vite, sem Next.js** | Painel autenticado não precisa de SSR | Sem renderização no servidor |
 | **Feature-Sliced Design** | Cada camada só depende das de baixo, o que limita o acoplamento | Mais estrutura que o necessário no começo |
-| **UI própria, sem biblioteca de componentes** | Controle do design e da acessibilidade | Mais trabalho por componente |
+| **UI própria: Base UI + Tailwind** (a partir das primeiras telas) | Comportamento acessível pronto, visual totalmente nosso | Todo o estilo é por nossa conta |
 | **PostGIS adiado** | Não há dado geográfico ainda | Trocar a imagem do banco no futuro |
 | **Fatias verticais, CI desde o início** | Sempre há uma versão funcionando e verificada | Infraestrutura cresce aos poucos |
 
