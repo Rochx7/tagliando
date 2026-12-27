@@ -19,6 +19,12 @@ services:
 
   api:
     build: ./apps/api
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?defina no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina no .env}
+      # Dentro da rede do Compose, o nome do serviço é o endereço.
+      POSTGRES_HOST: db
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
