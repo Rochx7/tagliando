@@ -1,11 +1,9 @@
 import { afterAll, expect, test } from 'vitest'
 
 import { buildApp } from '../src/app.ts'
+import { testConfig } from './support/database.ts'
 
-// O pool só conecta na primeira consulta, então estes testes não precisam de banco.
-const app = await buildApp({
-  database: { user: 'x', password: 'x', database: 'x', host: 'localhost', port: 5432 },
-})
+const app = await buildApp(testConfig())
 
 afterAll(() => app.close())
 

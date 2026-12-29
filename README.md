@@ -71,6 +71,12 @@ docker compose exec api node src/core/migrate.ts
 
 ### Testes e lint
 
+Os testes da API usam um Postgres real, em um banco próprio (`tagliando_test`) recriado a cada execução. Deixe o banco no ar:
+
+```bash
+docker compose up -d db
+```
+
 ```bash
 cd apps/api && npm ci && npm run lint && npm run typecheck && npm test
 ```

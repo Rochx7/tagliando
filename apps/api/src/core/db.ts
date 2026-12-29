@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify'
 import { drizzle } from 'drizzle-orm/node-postgres'
+import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import pg from 'pg'
 
 import type { Config } from './config.ts'
@@ -10,6 +11,11 @@ export function createDb(config: Config['database']) {
 }
 
 export type Db = ReturnType<typeof createDb>
+
+/** Aplica as migrations pendentes, na ordem. */
+export function runMigrations(db: Db): Promise<void> {
+  return migrate(db, { migrationsFolder: `${import.meta.dirname}/../../migrations` })
+}
 
 declare module 'fastify' {
   interface FastifyInstance {
