@@ -1,14 +1,19 @@
-FROM python:3.13-slim
+FROM node:22-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.14 /uv /bin/uv
+ENV NODE_ENV=production
+# No container, a API precisa aceitar conexões de fora dele.
+ENV HOST=0.0.0.0
 
 WORKDIR /app
 
 # Dependências antes do código: o Docker reaproveita o cache enquanto elas não mudam.
-COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-COPY app ./app
+COPY src ./src
+COPY migrations ./migrations
 
+USER node
 EXPOSE 8000
-CMD [".venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# O Node executa o TypeScript direto. Sem npm no meio, ele recebe o sinal de parada.
+CMD ["node", "src/server.ts"]

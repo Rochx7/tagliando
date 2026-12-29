@@ -9,7 +9,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   server: {
-    // O navegador chama /api na mesma origem; o Vite repassa para a FastAPI.
+    // O navegador chama /api na mesma origem; o Vite repassa para a API.
     proxy: {
       '/api': {
         target: process.env.API_PROXY_TARGET ?? 'http://localhost:8000',

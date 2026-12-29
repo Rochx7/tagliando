@@ -4,7 +4,7 @@
 
 Gestão de manutenção de frota para pequenas transportadoras: **saber quais caminhões precisam de atenção**. *Tagliando* é como se chama, em italiano, a revisão periódica do veículo.
 
-Projeto fullstack de ponta a ponta, construído para aprofundar **backend em Python, CI/CD e infraestrutura** a partir de uma base de mais de 5 anos em frontend.
+Projeto fullstack de ponta a ponta, construído para aprofundar **backend em Node.js, CI/CD e infraestrutura** a partir de uma base de mais de 5 anos em frontend.
 
 > **Estado atual:** fundação concluída (API, web, ambiente em containers e CI). As funcionalidades de produto estão em desenvolvimento, veja o [roadmap](#roadmap).
 
@@ -17,17 +17,17 @@ Os registros se conectam: ao atualizar a quilometragem de um caminhão, o status
 ```mermaid
 flowchart LR
   B[Navegador] --> W["Web<br/>React + Vite"]
-  W -- "/api (proxy)" --> A["API<br/>FastAPI"]
-  A -. "em breve" .-> D[(PostgreSQL)]
+  W -- "/api (proxy)" --> A["API<br/>Fastify"]
+  A --> D[(PostgreSQL)]
 ```
 
 | Camada | Tecnologias |
 |---|---|
 | Web | React 19, Vite, TypeScript |
-| API | Python 3.13, FastAPI |
+| API | Node.js 22, Fastify, TypeScript, Zod, Drizzle |
 | Banco | PostgreSQL 18 |
 | Infra | Docker, Docker Compose |
-| Qualidade | pytest, ruff, ESLint, Steiger, GitHub Actions |
+| Qualidade | Vitest, ESLint, Steiger, GitHub Actions |
 
 ## Decisões e por quê
 
@@ -35,6 +35,8 @@ flowchart LR
 |---|---|---|
 | **Regra de negócio só na API** | Fonte única da verdade, testável sem interface | Contrato a manter entre web e API |
 | **Monorepo e monólito modular** | Transações simples e um só pipeline; microsserviços resolveriam um problema que não existe aqui | Fronteiras entre módulos dependem de disciplina |
+| **Fastify, no lugar do FastAPI do início** | TypeScript de ponta a ponta: uma linguagem e um só conjunto de ferramentas na web e na API | Reescrever a fundação da API; Python sai do projeto |
+| **Drizzle, com migrations em SQL** | Fica perto do SQL, e cada mudança no banco é revisada como SQL puro | Sem comando para desfazer: a correção é uma migration nova |
 | **React + Vite, sem Next.js** | Painel autenticado não precisa de SSR | Sem renderização no servidor |
 | **Feature-Sliced Design** | Cada camada só depende das de baixo, o que limita o acoplamento | Mais estrutura que o necessário no começo |
 | **UI própria: Base UI + Tailwind** (a partir das primeiras telas) | Comportamento acessível pronto, visual totalmente nosso | Todo o estilo é por nossa conta |
@@ -58,13 +60,19 @@ cp .env.example .env
 docker compose up --build
 ```
 
+Em outro terminal, crie as tabelas (repita quando houver migration nova):
+
+```bash
+docker compose exec api node src/core/migrate.ts
+```
+
 - Web: http://localhost:5173
 - Documentação da API: http://localhost:8000/docs
 
 ### Testes e lint
 
 ```bash
-cd apps/api && uv sync && uv run ruff check . && uv run pytest
+cd apps/api && npm ci && npm run lint && npm run typecheck && npm test
 ```
 
 ```bash
@@ -75,7 +83,8 @@ cd apps/web && npm ci && npm run lint && npm run build
 
 ```text
 apps/
-  api/    FastAPI
+  api/    Fastify, um módulo por domínio
+          migrations/ guarda o SQL de cada mudança no banco
   web/    React em Feature-Sliced Design
           app → pages → widgets → features → entities → shared
 compose.yaml
